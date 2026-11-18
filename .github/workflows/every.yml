@@ -232,6 +232,8 @@ jobs:
   test-main:
     needs: build
     runs-on: self-hosted
+    # The five-repeat backend matrix exceeds GitHub's default six-hour limit.
+    timeout-minutes: 1440
     container:
       image: humber186/ventus:base-latest
       options: >-
